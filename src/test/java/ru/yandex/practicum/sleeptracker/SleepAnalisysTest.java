@@ -12,14 +12,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class SleepAnalisysTest {
     @Test
-    void shouldReturnZeroForEmptyList(){
+    void shouldReturnZeroForEmptyList() {
         List<SleepSession> sessions = List.of();
         int count = SleepAnalisys.countSessions(sessions);
         assertEquals(0, count);
     }
 
     @Test
-    void shouldCountDifferentTimeSessionsCorrectly(){
+    void shouldCountDifferentTimeSessionsCorrectly() {
         SleepSession night = new SleepSession(
                 LocalDateTime.of(2025, 10, 2, 23, 0),
                 LocalDateTime.of(2025, 10, 3, 8, 0),

@@ -4,9 +4,9 @@ import java.util.List;
 
 public class SleepMetricsRegistry {
 
-    public static List<SleepMetric<?>> getMetrics(){
+    public static List<SleepMetric<?>> getMetrics() {
         return List.of(new SleepMetric<>("Количество сессий сна",
-                sessions -> SleepAnalisys.countSessions(sessions)),
+                        sessions -> SleepAnalisys.countSessions(sessions)),
                 new SleepMetric<>("Минимальная продолжительность сна (в мин)",
                         sessions -> SleepAnalisys.minDurationInMinutes(sessions)),
                 new SleepMetric<>("Максимальная продолжительность сна (в мин)",

@@ -9,7 +9,7 @@ public final class SleepSession {
     private final LocalDateTime end;
     private final SleepQuality quality;
 
-    public SleepSession(LocalDateTime start, LocalDateTime end, SleepQuality quality){
+    public SleepSession(LocalDateTime start, LocalDateTime end, SleepQuality quality) {
         this.start = start;
         this.end = end;
         this.quality = quality;
@@ -27,7 +27,7 @@ public final class SleepSession {
         return quality;
     }
 
-    public long getDurationInMinutes(){
+    public long getDurationInMinutes() {
         return Duration.between(start, end).toMinutes();
     }
 

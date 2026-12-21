@@ -7,12 +7,12 @@ public enum Chronotype {
 
     private final String name;
 
-    Chronotype(String name){
+    Chronotype(String name) {
         this.name = name;
     }
 
     @Override
-    public String toString(){
+    public String toString() {
         return name;
     }
 }

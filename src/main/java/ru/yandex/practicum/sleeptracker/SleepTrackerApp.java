@@ -12,8 +12,8 @@ public class SleepTrackerApp {
 
     public static void main(String[] args) {
         //test noFile
-        if(args.length == 0 || args[0].isBlank()){
-            System.out.println("Для запуска программы укаждите путь к файлу с логом сна.");
+        if (args.length == 0 || args[0].isBlank()) {
+            System.out.println("Для запуска программы укажите путь к файлу с логом сна.");
             return;
         }
 
@@ -27,7 +27,7 @@ public class SleepTrackerApp {
                     System.out.println(metric.getFunctionName() + ": " + metric.execute(sessions)));
         } catch (IOException e) {
             System.out.println("Не удалось прочитать файл " + e.getMessage());
-        } catch(IllegalArgumentException e){
+        } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
     }

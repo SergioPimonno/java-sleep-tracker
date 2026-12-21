@@ -15,42 +15,42 @@ import java.util.stream.Stream;
 
 public class SleepAnalisys {
 
-    public static int countSessions(List<SleepSession> sessions){
+    public static int countSessions(List<SleepSession> sessions) {
         return sessions.size();
     }
 
-    public static long maxDurationInMinutes(List<SleepSession> sessions){
+    public static long maxDurationInMinutes(List<SleepSession> sessions) {
         return sessions.stream()
                 .mapToLong(session -> session.getDurationInMinutes())
                 .max()
                 .orElse(0L);
     }
 
-    public static long minDurationInMinutes(List<SleepSession> sessions){
+    public static long minDurationInMinutes(List<SleepSession> sessions) {
         return sessions.stream()
                 .mapToLong(session -> session.getDurationInMinutes())
                 .min()
                 .orElse(0L);
     }
 
-    public static double averageDurationInMinutes(List<SleepSession> sessions){
+    public static double averageDurationInMinutes(List<SleepSession> sessions) {
         return sessions.stream()
                 .mapToLong(session -> session.getDurationInMinutes())
                 .average()
                 .orElse(0.0);
     }
 
-    public static long countBadSessions(List<SleepSession> sessions){
+    public static long countBadSessions(List<SleepSession> sessions) {
         return sessions.stream()
                 .filter(session -> session.getQuality() == SleepQuality.BAD)
                 .count();
     }
 
-    private static Stream<LocalDate> nightDates(SleepSession session){
+    private static Stream<LocalDate> nightDates(SleepSession session) {
         LocalDateTime start = session.getStart();
         LocalDateTime end = session.getEnd();
 
-        if(!start.isBefore(end)) return Stream.empty();
+        if (!start.isBefore(end)) return Stream.empty();
 
         LocalDate firstDate = start.toLocalDate();
         LocalDate secondDate = end.toLocalDate();
@@ -75,7 +75,7 @@ public class SleepAnalisys {
         });
     }
 
-    private static Map<LocalDate, List<SleepSession>> groupByNight(List<SleepSession> sessions){
+    private static Map<LocalDate, List<SleepSession>> groupByNight(List<SleepSession> sessions) {
         Map<LocalDate, List<SleepSession>> nights = new HashMap<>();
 
         sessions.forEach(session -> {
@@ -91,26 +91,26 @@ public class SleepAnalisys {
         return nights;
     }
 
-    public static long countSleeplessNights(List<SleepSession> sessions){
-        if(sessions.isEmpty()) return 0L;
+    public static long countSleeplessNights(List<SleepSession> sessions) {
+        if (sessions.isEmpty()) return 0L;
 
         LocalDateTime start = sessions.get(0).getStart();
-        LocalDate firstNight =  start.toLocalDate();
-        if(start.getHour() >= 12) firstNight = firstNight.plusDays(1);
+        LocalDate firstNight = start.toLocalDate();
+        if (start.getHour() >= 12) firstNight = firstNight.plusDays(1);
 
-        LocalDate lastNight = sessions.get(sessions.size()-1)
+        LocalDate lastNight = sessions.get(sessions.size() - 1)
                 .getEnd()
                 .toLocalDate();
 
-        if(lastNight.isBefore(firstNight)) return 1L;
+        if (lastNight.isBefore(firstNight)) return 1L;
 
-        Duration duration = Duration.between(firstNight.atTime(0,0), lastNight.atTime(0, 0));
+        Duration duration = Duration.between(firstNight.atTime(0, 0), lastNight.atTime(0, 0));
         long totalNights = duration.toDays() + 1;
         long sleepyNights = groupByNight(sessions).size();
         return totalNights - sleepyNights;
     }
 
-    private static Chronotype getNightType(LocalDate date, List<SleepSession> night){
+    private static Chronotype getNightType(LocalDate date, List<SleepSession> night) {
         SleepSession firstSession = night.get(0);
         SleepSession lastSession = night.get(night.size() - 1);
 
@@ -132,11 +132,11 @@ public class SleepAnalisys {
         return Chronotype.PIGEON;
     }
 
-    private static long countNightsOfType(List<Chronotype> types, Chronotype target){
+    private static long countNightsOfType(List<Chronotype> types, Chronotype target) {
         return types.stream().filter(type -> type == target).count();
     }
 
-    public static Chronotype defineChronotype(List<SleepSession> sessions){
+    public static Chronotype defineChronotype(List<SleepSession> sessions) {
         Map<LocalDate, List<SleepSession>> nights = groupByNight(sessions);
         List<Chronotype> types = nights.keySet().stream()
                 .map(date -> {
@@ -148,10 +148,10 @@ public class SleepAnalisys {
         long larks = countNightsOfType(types, Chronotype.LARK);
         long pigeons = countNightsOfType(types, Chronotype.PIGEON);
 
-        if(owls > larks && owls > pigeons){
+        if (owls > larks && owls > pigeons) {
             return Chronotype.OWL;
         }
-        if(larks > owls && larks > pigeons){
+        if (larks > owls && larks > pigeons) {
             return Chronotype.LARK;
         }
         return Chronotype.PIGEON;

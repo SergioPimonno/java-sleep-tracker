@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class SleepSessionTest {
 
     @Test
-    void shouldCountMinutesOfDaytimeSleep(){
+    void shouldCountMinutesOfDaytimeSleep() {
         LocalDateTime start = LocalDateTime.of(2025, 10, 3, 14, 30);
         LocalDateTime end = LocalDateTime.of(2025, 10, 3, 15, 20);
         SleepSession session = new SleepSession(start, end, SleepQuality.NORMAL);
@@ -21,7 +21,7 @@ public class SleepSessionTest {
     }
 
     @Test
-    void shouldCountMinutesAcrossMidnight(){
+    void shouldCountMinutesAcrossMidnight() {
         LocalDateTime start = LocalDateTime.of(2025, 10, 1, 22, 30);
         LocalDateTime end = LocalDateTime.of(2025, 10, 2, 5, 15);
         SleepSession session = new SleepSession(start, end, SleepQuality.NORMAL);

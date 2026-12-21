@@ -36,7 +36,7 @@ public class SleepMetricTest {
     );
 
     @Test
-    void shouldCalculateMetricsWithDifferentOutputFormat(){
+    void shouldCalculateMetricsWithDifferentOutputFormat() {
         SleepSession session = new SleepSession(
                 LocalDateTime.of(2025, 10, 3, 14, 30),
                 LocalDateTime.of(2025, 10, 3, 15, 20),
@@ -59,54 +59,53 @@ public class SleepMetricTest {
 
     //minDur tests
     @Test
-    void shouldFindShortestSession(){
+    void shouldFindShortestSession() {
         long duration = SleepAnalisys.minDurationInMinutes(sessions);
         assertEquals(50L, duration);
     }
 
     @Test
-    void shouldReturnZeroForEmptyListByFindMin(){
+    void shouldReturnZeroForEmptyListByFindMin() {
         long duration = SleepAnalisys.minDurationInMinutes(List.of());
         assertEquals(0L, duration);
     }
 
     //maxDur tests
     @Test
-    void shouldFindLongestSession(){
+    void shouldFindLongestSession() {
         long duration = SleepAnalisys.maxDurationInMinutes(sessions);
         assertEquals(585L, duration);
     }
 
     @Test
-    void shouldReturnZeroForEmptyListByFindMax(){
+    void shouldReturnZeroForEmptyListByFindMax() {
         long duration = SleepAnalisys.maxDurationInMinutes(List.of());
         assertEquals(0L, duration);
     }
 
     //avDur tests
     @Test
-    void shouldFindAverageDuration(){
+    void shouldFindAverageDuration() {
         double duration = SleepAnalisys.averageDurationInMinutes(sessions);
         double manualDuration = (585 + 540 + 50 + 410) / 4.0;
         assertEquals(manualDuration, duration, 0.01);
-        //System.out.println(duration - 396.25);
     }
 
     @Test
-    void shouldReturnZeroForEmptyListByFindAv(){
+    void shouldReturnZeroForEmptyListByFindAv() {
         double duration = SleepAnalisys.averageDurationInMinutes(List.of());
         assertEquals(0.0, duration);
     }
 
     //badNights tests
     @Test
-    void shouldCountOnlyBadSessions(){
+    void shouldCountOnlyBadSessions() {
         long count = SleepAnalisys.countBadSessions(sessions);
         assertEquals(1L, count);
     }
 
     @Test
-    void shouldReturnZeroForEmptyListByFindBad(){
+    void shouldReturnZeroForEmptyListByFindBad() {
         long count = SleepAnalisys.countBadSessions(List.of());
         assertEquals(0L, count);
     }

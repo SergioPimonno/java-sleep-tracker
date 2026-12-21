@@ -30,7 +30,7 @@ public class SleepLogReaderTest {
     private Path createLog(String data) throws IOException {
         Path path = tempDir.resolve("sleep_log.txt");
 
-        try(BufferedWriter writer = new BufferedWriter(new FileWriter(path.toFile(), StandardCharsets.UTF_8))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(path.toFile(), StandardCharsets.UTF_8))) {
             writer.write(data);
         }
 
@@ -58,19 +58,19 @@ public class SleepLogReaderTest {
     @Test
     void shouldRejectWrongQuality() throws IOException {
         Path log = createLog("01.10.25 22:15;02.10.25 08:00;OTHER");
-        assertThrows(IllegalArgumentException.class, ()-> sleepLogReader.read(log));
+        assertThrows(IllegalArgumentException.class, () -> sleepLogReader.read(log));
     }
 
     @Test
     void shouldRejectEndBeforeStart() throws IOException {
         Path log = createLog("02.10.25 23:00;02.10.25 08:00;NORMAL");
-        assertThrows(IllegalArgumentException.class, ()-> sleepLogReader.read(log));
+        assertThrows(IllegalArgumentException.class, () -> sleepLogReader.read(log));
     }
 
 
     @AfterAll
     static void shutdown() throws IOException {
-        if(tempDir != null){
+        if (tempDir != null) {
             Files.deleteIfExists(tempDir.resolve("sleep_log.txt"));
             Files.deleteIfExists(tempDir);
         }
@@ -87,5 +87,16 @@ public class SleepLogReaderTest {
     void shouldDeclineInvalidTimeFormat() throws IOException {
         Path log = createLog("01.10.25 не:время;02.10.25 08:00;GOOD");
         assertThrows(IllegalArgumentException.class, () -> sleepLogReader.read(log));
+    }
+
+    @Test
+    void shouldReadFileWithBom() throws IOException {
+        Path log = createLog(
+                "\uFEFF01.10.25 22:15;02.10.25 08:00;GOOD");
+
+        List<SleepSession> sessions = sleepLogReader.read(log);
+
+        assertEquals(1, sessions.size());
+        assertEquals(585L, sessions.get(0).getDurationInMinutes());
     }
 }

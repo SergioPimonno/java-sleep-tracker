@@ -73,7 +73,7 @@ public class SleepyNightTest {
     }
 
     @Test
-    void shouldCountSkippedNightsAcrossNewYear(){
+    void shouldCountSkippedNightsAcrossNewYear() {
         List<SleepSession> sessions = List.of(
                 sleep("30.12.25 23:00", "31.12.25 08:00"),
                 sleep("02.01.26 23:00", "03.01.26 08:00")
@@ -82,7 +82,7 @@ public class SleepyNightTest {
     }
 
     @Test
-    void shouldStartWithNextNightAtNoon(){
+    void shouldStartWithNextNightAtNoon() {
         List<SleepSession> sessions = List.of(
                 sleep("01.10.25 12:00", "01.10.25 13:00"),
                 sleep("01.10.25 23:00", "02.10.25 08:00")
@@ -91,7 +91,7 @@ public class SleepyNightTest {
     }
 
     @Test
-    void shouldCombinePartsOfOneNight(){
+    void shouldCombinePartsOfOneNight() {
         List<SleepSession> sessions = List.of(
                 sleep("01.10.25 21:00", "02.10.25 02:00"),
                 sleep("02.10.25 03:00", "02.10.25 06:30")
@@ -101,14 +101,14 @@ public class SleepyNightTest {
     }
 
     @Test
-    void shouldDefineOwlAfterMidnight(){
+    void shouldDefineOwlAfterMidnight() {
         SleepSession night = sleep(
                 "02.10.25 01:00", "02.10.25 10:00");
         assertEquals(Chronotype.OWL, SleepAnalisys.defineChronotype(List.of(night)));
     }
 
     @Test
-    void shouldDefineLarkDespiteDaytimeSleepAndSkippedNight(){
+    void shouldDefineLarkDespiteDaytimeSleepAndSkippedNight() {
         List<SleepSession> sessions = List.of(
                 sleep("01.10.25 21:30", "02.10.25 06:30"),
                 sleep("03.10.25 14:00", "03.10.25 15:00")
@@ -117,7 +117,7 @@ public class SleepyNightTest {
     }
 
     @Test
-    void shouldChooseChronotype(){
+    void shouldChooseChronotype() {
         List<SleepSession> sessions = List.of(
                 sleep("01.10.25 23:30", "02.10.25 10:00"),
                 sleep("02.10.25 21:00", "03.10.25 06:30"),
@@ -127,7 +127,7 @@ public class SleepyNightTest {
     }
 
     @Test
-    void shouldDefinePigeonOnSameCountOfDifferentNights(){
+    void shouldDefinePigeonOnSameCountOfDifferentNights() {
         List<SleepSession> sessions = List.of(
                 sleep("01.10.25 23:30", "02.10.25 10:00"),
                 sleep("02.10.25 21:00", "03.10.25 06:30")
@@ -136,7 +136,7 @@ public class SleepyNightTest {
     }
 
     @Test
-    void shouldUseStrictTimeBorders(){
+    void shouldUseStrictTimeBorders() {
         List<SleepSession> sessions = List.of(
                 sleep("01.10.25 23:00", "02.10.25 10:00"),
                 sleep("02.10.25 23:30", "03.10.25 09:00"),

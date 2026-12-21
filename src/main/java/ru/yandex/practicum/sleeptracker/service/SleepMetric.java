@@ -5,7 +5,7 @@ import ru.yandex.practicum.sleeptracker.data.SleepSession;
 import java.util.List;
 import java.util.function.Function;
 
-public class SleepMetric<T>{
+public class SleepMetric<T> {
     private final String functionName;
     private final Function<List<SleepSession>, T> function;
 
@@ -14,11 +14,11 @@ public class SleepMetric<T>{
         this.function = function;
     }
 
-    public String getFunctionName(){
+    public String getFunctionName() {
         return functionName;
     }
 
-    public T execute(List<SleepSession> sessions){
+    public T execute(List<SleepSession> sessions) {
         return function.apply(sessions);
     }
 }
