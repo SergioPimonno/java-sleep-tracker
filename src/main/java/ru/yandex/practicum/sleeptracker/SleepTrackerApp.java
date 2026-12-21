@@ -7,12 +7,24 @@ import java.util.List;
 public class SleepTrackerApp {
 
     public static void main(String[] args) {
+        //test noFile
+        if(args.length == 0 || args[0].isBlank()){
+            System.out.println("Для запуска программы укаждите путь к файлу с логом сна.");
+            return;
+        }
+
         SleepLogReader sleepLogReader = new SleepLogReader();
 
+        //test wrong path
         try {
-            List<SleepSession> sessions = sleepLogReader.read(Path.of("sleep_log.txt"));
-        } catch (IOException e) {
+            List<SleepSession> sessions = sleepLogReader.read(Path.of(args[0]));
 
+            SleepMetricsRegistry.getMetrics().forEach(metric ->
+                    System.out.println(metric.getFunctionName() + ": " + metric.execute(sessions)));
+        } catch (IOException e) {
+            System.out.println("Не удалось прочитать файл " + e.getMessage());
+        } catch(IllegalArgumentException e){
+            System.out.println(e.getMessage());
         }
     }
 }
