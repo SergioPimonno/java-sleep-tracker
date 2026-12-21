@@ -1,4 +1,6 @@
-package ru.yandex.practicum.sleeptracker;
+package ru.yandex.practicum.sleeptracker.service;
+
+import ru.yandex.practicum.sleeptracker.data.SleepSession;
 
 import java.util.List;
 import java.util.function.Function;

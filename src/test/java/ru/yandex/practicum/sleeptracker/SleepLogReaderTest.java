@@ -3,6 +3,9 @@ package ru.yandex.practicum.sleeptracker;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import ru.yandex.practicum.sleeptracker.data.SleepQuality;
+import ru.yandex.practicum.sleeptracker.data.SleepSession;
+import ru.yandex.practicum.sleeptracker.service.SleepLogReader;
 
 import java.io.BufferedWriter;
 import java.io.FileWriter;
@@ -71,5 +74,18 @@ public class SleepLogReaderTest {
             Files.deleteIfExists(tempDir.resolve("sleep_log.txt"));
             Files.deleteIfExists(tempDir);
         }
+    }
+
+
+    @Test
+    void shouldDeclineInvalidDateFormat() throws IOException {
+        Path log = createLog("не дата;02.10.25 08:00;GOOD");
+        assertThrows(IllegalArgumentException.class, () -> sleepLogReader.read(log));
+    }
+
+    @Test
+    void shouldDeclineInvalidTimeFormat() throws IOException {
+        Path log = createLog("01.10.25 не:время;02.10.25 08:00;GOOD");
+        assertThrows(IllegalArgumentException.class, () -> sleepLogReader.read(log));
     }
 }

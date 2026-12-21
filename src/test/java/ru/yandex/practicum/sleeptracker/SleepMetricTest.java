@@ -1,6 +1,10 @@
 package ru.yandex.practicum.sleeptracker;
 
 import org.junit.jupiter.api.Test;
+import ru.yandex.practicum.sleeptracker.data.SleepQuality;
+import ru.yandex.practicum.sleeptracker.data.SleepSession;
+import ru.yandex.practicum.sleeptracker.service.SleepAnalisys;
+import ru.yandex.practicum.sleeptracker.service.SleepMetric;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -92,6 +96,19 @@ public class SleepMetricTest {
     void shouldReturnZeroForEmptyListByFindAv(){
         double duration = SleepAnalisys.averageDurationInMinutes(List.of());
         assertEquals(0.0, duration);
+    }
+
+    //badNights tests
+    @Test
+    void shouldCountOnlyBadSessions(){
+        long count = SleepAnalisys.countBadSessions(sessions);
+        assertEquals(1L, count);
+    }
+
+    @Test
+    void shouldReturnZeroForEmptyListByFindBad(){
+        long count = SleepAnalisys.countBadSessions(List.of());
+        assertEquals(0L, count);
     }
 
 

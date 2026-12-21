@@ -1,4 +1,4 @@
-package ru.yandex.practicum.sleeptracker;
+package ru.yandex.practicum.sleeptracker.service;
 
 import java.util.List;
 
@@ -14,7 +14,11 @@ public class SleepMetricsRegistry {
                 new SleepMetric<>("Средняя продолжительность сна (в мин)",
                         sessions -> SleepAnalisys.averageDurationInMinutes(sessions)),
                 new SleepMetric<>("Количество сессий с плохим сном",
-                        sessions -> SleepAnalisys.countBadSessions(sessions))
+                        sessions -> SleepAnalisys.countBadSessions(sessions)),
+                new SleepMetric<>("Количество бессонных ночей",
+                        sessions -> SleepAnalisys.countSleeplessNights(sessions)),
+                new SleepMetric<>("Хронотип пользователя",
+                        sessions -> SleepAnalisys.defineChronotype(sessions))
         );
     }
 }

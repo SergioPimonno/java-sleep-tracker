@@ -1,4 +1,7 @@
-package ru.yandex.practicum.sleeptracker;
+package ru.yandex.practicum.sleeptracker.service;
+
+import ru.yandex.practicum.sleeptracker.data.SleepQuality;
+import ru.yandex.practicum.sleeptracker.data.SleepSession;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -8,6 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 
 public class SleepLogReader {
@@ -38,7 +42,7 @@ public class SleepLogReader {
             end = LocalDateTime.parse(fields[1].strip(), FORMATTER);
             quality = SleepQuality.valueOf(fields[2].strip());
 
-        } catch (IllegalArgumentException e) {
+        } catch (DateTimeParseException | IllegalArgumentException e) {
             throw new IllegalArgumentException("Некорректная запись сна: " + line);
         }
         if(end.isBefore(start)) throw new IllegalArgumentException("Пробуждение раньше засыпания: " + line);

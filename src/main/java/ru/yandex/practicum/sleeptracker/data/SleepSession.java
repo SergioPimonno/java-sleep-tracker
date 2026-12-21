@@ -1,4 +1,4 @@
-package ru.yandex.practicum.sleeptracker;
+package ru.yandex.practicum.sleeptracker.data;
 
 import java.time.Duration;
 import java.time.LocalDateTime;

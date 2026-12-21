@@ -1,5 +1,9 @@
 package ru.yandex.practicum.sleeptracker;
 
+import ru.yandex.practicum.sleeptracker.data.SleepSession;
+import ru.yandex.practicum.sleeptracker.service.SleepLogReader;
+import ru.yandex.practicum.sleeptracker.service.SleepMetricsRegistry;
+
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
